@@ -310,8 +310,9 @@ class Framework
      */
     public function validateSwooleTaskWorkerConfig(?array $swoole_set = null): array
     {
-        // 与配置中的基础项合并，避免调用方只传入增量配置时丢失 Swoole 默认项
-        $swoole_set = array_replace(config('global.swoole_options.swoole_set', []), $swoole_set ?? []);
+        // 传入数组代表调用方给出的最终配置（setServerSet 是替换语义），不要合并回基础配置，
+        // 否则调用方刻意移除 task_worker_num 关闭 TaskWorker 时会被重新打开。
+        $swoole_set ??= config('global.swoole_options.swoole_set', []);
         $task_worker_num = (int) ($swoole_set['task_worker_num'] ?? 0);
         if ($task_worker_num <= 0) {
             return $swoole_set;
