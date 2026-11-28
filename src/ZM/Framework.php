@@ -30,6 +30,7 @@ use ZM\Event\Listener\HttpEventListener;
 use ZM\Event\Listener\ManagerEventListener;
 use ZM\Event\Listener\MasterEventListener;
 use ZM\Event\Listener\TaskEventListener;
+use ZM\Event\Listener\TaskWorkerConfigListener;
 use ZM\Event\Listener\WorkerEventListener;
 use ZM\Event\Listener\WSEventListener;
 use ZM\Exception\ConfigException;
@@ -260,6 +261,8 @@ class Framework
         ob_event_provider()->addEventListener(ManagerStopEvent::getName(), [ManagerEventListener::getInstance(), 'onManagerStop'], 999);
         // master 事件
         ob_event_provider()->addEventListener(DriverInitEvent::getName(), [MasterEventListener::getInstance(), 'onMasterStart'], 999);
+        // 最后校验 TaskWorker 配置：业务监听器可能通过 setServerSet() 修改 task_worker_num/task_enable_coroutine
+        ob_event_provider()->addEventListener(DriverInitEvent::getName(), [TaskWorkerConfigListener::getInstance(), 'onDriverInit'], PHP_INT_MAX);
         // websocket 事件
         ob_event_provider()->addEventListener(WebSocketOpenEvent::getName(), [WSEventListener::getInstance(), 'onWebSocketOpen'], 999);
         ob_event_provider()->addEventListener(WebSocketCloseEvent::getName(), [WSEventListener::getInstance(), 'onWebSocketClose'], 999);
