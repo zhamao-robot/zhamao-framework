@@ -210,7 +210,7 @@ class Framework
                     logger()->emergency('Windows does not support swoole driver!');
                     exit(1);
                 }
-                $this->validateSwooleTaskWorkerConfig();
+                config(['global.swoole_options.swoole_set' => $this->validateSwooleTaskWorkerConfig()]);
                 config(['global.swoole_options.driver_init_policy' => DriverInitPolicy::MULTI_PROCESS_INIT_IN_MASTER]);
                 $this->driver = new SwooleDriver(config('global.swoole_options'));
                 $this->driver->initDriverProtocols(config('global.servers'));
@@ -295,21 +295,27 @@ class Framework
     }
 
     /**
-     * 校验 Swoole TaskWorker 相关配置。
+     * 校验 Swoole TaskWorker 相关配置，并返回补全后的 server_set。
+     *
+     * 可能在 initDriver() 与 DriverInitEvent（master 启动前）各调用一次：
+     * 后者用于校验 `setServerSet()` 修改后的最终配置。
+     *
+     * @param  null|array $swoole_set 最终 server_set；null 时读取配置
+     * @return array      补全 task_enable_coroutine 后的 server_set
      *
      * @throws ConfigException
      */
-    private function validateSwooleTaskWorkerConfig(): void
+    public function validateSwooleTaskWorkerConfig(?array $swoole_set = null): array
     {
-        $swoole_set = config('global.swoole_options.swoole_set', []);
+        $swoole_set ??= config('global.swoole_options.swoole_set', []);
         $task_worker_num = (int) ($swoole_set['task_worker_num'] ?? 0);
         if ($task_worker_num <= 0) {
-            return;
+            return $swoole_set;
         }
 
         if (!array_key_exists('task_enable_coroutine', $swoole_set)) {
             // ZM 的 DB/Redis 连接池在 TaskWorker 中依赖协程环境，缺省自动开启
-            config(['global.swoole_options.swoole_set.task_enable_coroutine' => true]);
+            $swoole_set['task_enable_coroutine'] = true;
             logger()->warning('检测到 task_worker_num，已自动开启 task_enable_coroutine（ZM 连接池依赖协程环境）');
         } elseif (!$swoole_set['task_enable_coroutine']) {
             throw new ConfigException('task_worker_num > 0 时必须开启 task_enable_coroutine（ZM 连接池依赖协程环境）');
@@ -319,6 +325,8 @@ class Framework
         if (is_a($kv, LightCache::class, true)) {
             throw new ConfigException('TaskWorker 需要 Redis KV（global.kv.use），LightCache 不支持多进程');
         }
+
+        return $swoole_set;
     }
 
     /**
