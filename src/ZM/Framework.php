@@ -12,6 +12,8 @@ use OneBot\Driver\Event\Process\ManagerStopEvent;
 use OneBot\Driver\Event\Process\WorkerExitEvent;
 use OneBot\Driver\Event\Process\WorkerStartEvent;
 use OneBot\Driver\Event\Process\WorkerStopEvent;
+use OneBot\Driver\Event\Task\TaskEvent;
+use OneBot\Driver\Event\Task\TaskFinishEvent;
 use OneBot\Driver\Event\WebSocket\WebSocketCloseEvent;
 use OneBot\Driver\Event\WebSocket\WebSocketMessageEvent;
 use OneBot\Driver\Event\WebSocket\WebSocketOpenEvent;
@@ -27,13 +29,16 @@ use ZM\Container\ContainerBindingListener;
 use ZM\Event\Listener\HttpEventListener;
 use ZM\Event\Listener\ManagerEventListener;
 use ZM\Event\Listener\MasterEventListener;
+use ZM\Event\Listener\TaskEventListener;
 use ZM\Event\Listener\WorkerEventListener;
 use ZM\Event\Listener\WSEventListener;
+use ZM\Exception\ConfigException;
 use ZM\Exception\SingletonViolationException;
 use ZM\Exception\ZMKnownException;
 use ZM\Logger\TablePrinter;
 use ZM\Process\ProcessStateManager;
 use ZM\Store\FileSystem;
+use ZM\Store\KV\LightCache;
 use ZM\Utils\EasterEgg;
 
 /**
@@ -50,7 +55,7 @@ class Framework
     public const VERSION_ID = 729;
 
     /** @var string 版本名称 */
-    public const VERSION = '3.2.10';
+    public const VERSION = '3.3.0';
 
     /**
      * @var RuntimePreferences 运行时偏好（环境信息&参数）
@@ -205,6 +210,7 @@ class Framework
                     logger()->emergency('Windows does not support swoole driver!');
                     exit(1);
                 }
+                $this->validateSwooleTaskWorkerConfig();
                 config(['global.swoole_options.driver_init_policy' => DriverInitPolicy::MULTI_PROCESS_INIT_IN_MASTER]);
                 $this->driver = new SwooleDriver(config('global.swoole_options'));
                 $this->driver->initDriverProtocols(config('global.servers'));
@@ -259,6 +265,12 @@ class Framework
         ob_event_provider()->addEventListener(WebSocketCloseEvent::getName(), [WSEventListener::getInstance(), 'onWebSocketClose'], 999);
         ob_event_provider()->addEventListener(WebSocketMessageEvent::getName(), [WSEventListener::getInstance(), 'onWebSocketMessage'], 999);
 
+        // TaskWorker 事件（libonebot >= 0.7 才提供；旧版本下自动跳过）
+        if (class_exists(TaskEvent::class)) {
+            ob_event_provider()->addEventListener(TaskEvent::getName(), [TaskEventListener::getInstance(), 'onTask'], 999);
+            ob_event_provider()->addEventListener(TaskFinishEvent::getName(), [TaskEventListener::getInstance(), 'onTaskFinish'], 999);
+        }
+
         // 框架多进程依赖
         if (defined('ZM_STATE_DIR') && !is_dir(ZM_STATE_DIR)) {
             FileSystem::createDir(ZM_STATE_DIR);
@@ -279,6 +291,33 @@ class Framework
         foreach ($this->bootstrappers as $bootstrapper) {
             /* @var Bootstrapper $bootstrapper */
             (new $bootstrapper())->bootstrap($this->runtime_preferences);
+        }
+    }
+
+    /**
+     * 校验 Swoole TaskWorker 相关配置。
+     *
+     * @throws ConfigException
+     */
+    private function validateSwooleTaskWorkerConfig(): void
+    {
+        $swoole_set = config('global.swoole_options.swoole_set', []);
+        $task_worker_num = (int) ($swoole_set['task_worker_num'] ?? 0);
+        if ($task_worker_num <= 0) {
+            return;
+        }
+
+        if (!array_key_exists('task_enable_coroutine', $swoole_set)) {
+            // ZM 的 DB/Redis 连接池在 TaskWorker 中依赖协程环境，缺省自动开启
+            config(['global.swoole_options.swoole_set.task_enable_coroutine' => true]);
+            logger()->warning('检测到 task_worker_num，已自动开启 task_enable_coroutine（ZM 连接池依赖协程环境）');
+        } elseif (!$swoole_set['task_enable_coroutine']) {
+            throw new ConfigException('task_worker_num > 0 时必须开启 task_enable_coroutine（ZM 连接池依赖协程环境）');
+        }
+
+        $kv = config('global.kv.use', LightCache::class);
+        if (is_a($kv, LightCache::class, true)) {
+            throw new ConfigException('TaskWorker 需要 Redis KV（global.kv.use），LightCache 不支持多进程');
         }
     }
 

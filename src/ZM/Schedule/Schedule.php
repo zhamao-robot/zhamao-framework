@@ -7,6 +7,7 @@ namespace ZM\Schedule;
 use OneBot\Driver\Coroutine\Adaptive;
 use OneBot\Driver\Coroutine\CoroutineInterface;
 use ZM\Annotation\Framework\Cron;
+use ZM\Process\ProcessStateManager;
 
 class Schedule
 {
@@ -32,6 +33,10 @@ class Schedule
      */
     public function addSchedule(Cron $cron): void
     {
+        // TaskWorker 只负责执行任务，不参与 Cron 排程；否则每个 task worker 都会重复跑一遍
+        if (ProcessStateManager::isTaskWorker()) {
+            return;
+        }
         if (!$this->available) {
             $location = $cron->class === '' ? $cron->method : $cron->class . '::' . $cron->method;
             logger()->error('排程任务只能在协程环境下使用，排程任务 {location} 将不会被执行', ['location' => $location]);

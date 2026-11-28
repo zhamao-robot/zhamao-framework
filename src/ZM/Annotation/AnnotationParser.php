@@ -8,6 +8,7 @@ use Doctrine\Common\Annotations\AnnotationReader;
 use Koriym\Attributes\AttributeReader;
 use Koriym\Attributes\DualReader;
 use ZM\Annotation\Framework\Cron;
+use ZM\Annotation\Framework\Task;
 use ZM\Annotation\Framework\Tick;
 use ZM\Annotation\Http\Controller;
 use ZM\Annotation\Http\Route;
@@ -16,6 +17,7 @@ use ZM\Annotation\Middleware\Middleware;
 use ZM\Schedule\Schedule;
 use ZM\Schedule\Timer;
 use ZM\Store\FileSystem;
+use ZM\Task\TaskManager;
 use ZM\Utils\HttpUtil;
 
 /**
@@ -64,6 +66,7 @@ class AnnotationParser
                 Route::class => [[$this, 'addRouteAnnotation']],
                 Closed::class => [fn () => false],
                 Cron::class => [[resolve(Schedule::class), 'addSchedule']],
+                Task::class => [[TaskManager::class, 'register']],
                 Tick::class => [[Timer::class, 'registerTick']],
             ];
         }

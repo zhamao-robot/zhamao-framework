@@ -7,6 +7,7 @@ namespace ZM\Schedule;
 use OneBot\Driver\Coroutine\Adaptive;
 use ZM\Annotation\Framework\Tick;
 use ZM\Framework;
+use ZM\Process\ProcessStateManager;
 
 class Timer
 {
@@ -34,6 +35,10 @@ class Timer
 
     public static function registerTick(Tick $v): void
     {
+        // 同 Cron：Tick 只在普通 Worker 中注册，避免 TaskWorker 重复执行
+        if (ProcessStateManager::isTaskWorker()) {
+            return;
+        }
         if ($v->class !== '' && $v->method !== '') {
             self::tick($v->tick_ms, [resolve($v->class), $v->method]);
         } elseif (is_callable($v->method)) {

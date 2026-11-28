@@ -78,7 +78,8 @@ class WorkerEventListener
         }
 
         // 如果使用的是 LightCache，注册下自动保存的监听器
-        if (is_a(config('global.kv.use', \LightCache::class), LightCache::class, true)) {
+        // TaskWorker 进程不写 LightCache（TaskWorker 模式要求 Redis KV，见 Framework::initDriver）
+        if (!ProcessStateManager::isTaskWorker() && is_a(config('global.kv.use', \LightCache::class), LightCache::class, true)) {
             Framework::getInstance()->getDriver()->getEventLoop()->addTimer(config('global.kv.light_cache_autosave_time', 600) * 1000, [LightCache::class, 'saveAll'], 0);
         }
 
@@ -140,7 +141,7 @@ class WorkerEventListener
      */
     public function onWorkerStop999(): void
     {
-        if (is_a(config('global.kv.use', \LightCache::class), LightCache::class, true)) {
+        if (!ProcessStateManager::isTaskWorker() && is_a(config('global.kv.use', \LightCache::class), LightCache::class, true)) {
             LightCache::saveAll();
         }
         DBPool::resetPortableSQLite();
