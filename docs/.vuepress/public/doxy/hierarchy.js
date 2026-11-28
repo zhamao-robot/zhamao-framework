@@ -93,6 +93,7 @@ var hierarchy =
         [ "Cron", "class_z_m_1_1_annotation_1_1_framework_1_1_cron.html", null ],
         [ "Init", "class_z_m_1_1_annotation_1_1_framework_1_1_init.html", null ],
         [ "Setup", "class_z_m_1_1_annotation_1_1_framework_1_1_setup.html", null ],
+        [ "Task", "class_z_m_1_1_annotation_1_1_framework_1_1_task.html", null ],
         [ "Tick", "class_z_m_1_1_annotation_1_1_framework_1_1_tick.html", null ],
         [ "Controller", "class_z_m_1_1_annotation_1_1_http_1_1_controller.html", null ],
         [ "Route", "class_z_m_1_1_annotation_1_1_http_1_1_route.html", null ],
@@ -155,6 +156,9 @@ var hierarchy =
     [ "Stringable", null, [
       [ "AnnotationBase", "class_z_m_1_1_annotation_1_1_annotation_base.html", null ]
     ] ],
+    [ "TaskEventListener", "class_z_m_1_1_event_1_1_listener_1_1_task_event_listener.html", null ],
+    [ "TaskManager", "class_z_m_1_1_task_1_1_task_manager.html", null ],
+    [ "TaskWorkerConfigListener", "class_z_m_1_1_event_1_1_listener_1_1_task_worker_config_listener.html", null ],
     [ "Timer", "class_z_m_1_1_schedule_1_1_timer.html", null ],
     [ "WorkerEventListener", "class_z_m_1_1_event_1_1_listener_1_1_worker_event_listener.html", null ],
     [ "WSEventListener", "class_z_m_1_1_event_1_1_listener_1_1_w_s_event_listener.html", null ],

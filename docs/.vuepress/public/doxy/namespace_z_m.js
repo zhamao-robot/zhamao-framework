@@ -13,6 +13,7 @@ var namespace_z_m =
     [ "Process", "namespace_z_m_1_1_process.html", "namespace_z_m_1_1_process" ],
     [ "Schedule", "namespace_z_m_1_1_schedule.html", "namespace_z_m_1_1_schedule" ],
     [ "Store", "namespace_z_m_1_1_store.html", "namespace_z_m_1_1_store" ],
+    [ "Task", "namespace_z_m_1_1_task.html", "namespace_z_m_1_1_task" ],
     [ "Utils", "namespace_z_m_1_1_utils.html", "namespace_z_m_1_1_utils" ],
     [ "ConsoleApplication", "class_z_m_1_1_console_application.html", "class_z_m_1_1_console_application" ],
     [ "Framework", "class_z_m_1_1_framework.html", "class_z_m_1_1_framework" ],

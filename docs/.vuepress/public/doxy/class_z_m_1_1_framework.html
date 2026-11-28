@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Zhamao Framework<span id="projectnumber">&#160;3.2.10</span>
+   <div id="projectname">Zhamao Framework<span id="projectnumber">&#160;3.3.0</span>
    </div>
    <div id="projectbrief">A high-performance chatbot + web framework</div>
   </td>
@@ -128,12 +128,14 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a599197d9778f3823307cd6877958f163"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac290f354b41b21c175f7cfe6d3401558"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#ac290f354b41b21c175f7cfe6d3401558">bootstrap</a> (?string $bootstrapper=null)</td></tr>
 <tr class="separator:ac290f354b41b21c175f7cfe6d3401558"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32d382a90f751f2eb4ce7d8967ceba54"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#a32d382a90f751f2eb4ce7d8967ceba54">validateSwooleTaskWorkerConfig</a> (?array $swoole_set=null)</td></tr>
+<tr class="separator:a32d382a90f751f2eb4ce7d8967ceba54"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 成员变量</h2></td></tr>
-<tr class="memitem:a835ac83b0f0a2c196532f370dc585aa0"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#a835ac83b0f0a2c196532f370dc585aa0">VERSION_ID</a> = 728</td></tr>
+<tr class="memitem:a835ac83b0f0a2c196532f370dc585aa0"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#a835ac83b0f0a2c196532f370dc585aa0">VERSION_ID</a> = 729</td></tr>
 <tr class="separator:a835ac83b0f0a2c196532f370dc585aa0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af71005841ce53adac00581ab0ba24c1f"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#af71005841ce53adac00581ab0ba24c1f">VERSION</a> = '3.2.10'</td></tr>
+<tr class="memitem:af71005841ce53adac00581ab0ba24c1f"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#af71005841ce53adac00581ab0ba24c1f">VERSION</a> = '3.3.0'</td></tr>
 <tr class="separator:af71005841ce53adac00581ab0ba24c1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a61669b98ed51b377756daaf2b82aafd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_z_m_1_1_config_1_1_runtime_preferences.html">RuntimePreferences</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_z_m_1_1_framework.html#a61669b98ed51b377756daaf2b82aafd2">$runtime_preferences</a></td></tr>
 <tr class="separator:a61669b98ed51b377756daaf2b82aafd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -390,6 +392,45 @@ Protected 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="a32d382a90f751f2eb4ce7d8967ceba54" name="a32d382a90f751f2eb4ce7d8967ceba54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32d382a90f751f2eb4ce7d8967ceba54">&#9670;&#160;</a></span>validateSwooleTaskWorkerConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">validateSwooleTaskWorkerConfig </td>
+          <td>(</td>
+          <td class="paramtype">?array&#160;</td>
+          <td class="paramname"><em>$swoole_set</em> = <code>null</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p >校验 Swoole TaskWorker 相关配置，并返回补全后的 server_set。</p>
+<p >可能在 initDriver() 与 DriverInitEvent（master 启动前）各调用一次： 后者用于校验 <code>setServerSet()</code> 修改后的最终配置。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">null&#160;|&#160;array</td><td class="paramname">$swoole_set</td><td>最终 server_set；null 时读取配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>array 补全 task_enable_coroutine 后的 server_set</dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">ConfigException</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+函数调用图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="class_z_m_1_1_framework_a32d382a90f751f2eb4ce7d8967ceba54_cgraph.svg" width="296" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
+</div>
+</div>
+
+</div>
+</div>
 <h2 class="groupheader">结构体成员变量说明</h2>
 <a id="ad9a8952bc741b5305f6af9f1881519de" name="ad9a8952bc741b5305f6af9f1881519de"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad9a8952bc741b5305f6af9f1881519de">&#9670;&#160;</a></span>$argv</h2>
@@ -508,7 +549,7 @@ Protected 属性</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const VERSION = '3.2.10'</td>
+          <td class="memname">const VERSION = '3.3.0'</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -522,7 +563,7 @@ Protected 属性</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const VERSION_ID = 728</td>
+          <td class="memname">const VERSION_ID = 729</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -13,6 +13,7 @@ var dir_14547c19cd47bd2555adf353e72448ce =
     [ "Process", "dir_5ee9cb08ba51b74d92f6e2eb31065916.html", "dir_5ee9cb08ba51b74d92f6e2eb31065916" ],
     [ "Schedule", "dir_3a1a7165f2aaae51cdd2b2f3a868d73a.html", "dir_3a1a7165f2aaae51cdd2b2f3a868d73a" ],
     [ "Store", "dir_a23ca7575a4952cc17dcec7f0b297bc5.html", "dir_a23ca7575a4952cc17dcec7f0b297bc5" ],
+    [ "Task", "dir_e8e1be8a12ba84d9f5835d71a99ab784.html", "dir_e8e1be8a12ba84d9f5835d71a99ab784" ],
     [ "Utils", "dir_5d1d21330de1e22b7735a1181ad02380.html", "dir_5d1d21330de1e22b7735a1181ad02380" ],
     [ "ConsoleApplication.php", "_console_application_8php.html", "_console_application_8php" ],
     [ "Framework.php", "_framework_8php.html", "_framework_8php" ],

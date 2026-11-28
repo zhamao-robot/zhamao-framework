@@ -29,8 +29,9 @@ var searchData=
   ['solution_26',['Solution',['../namespace_z_m_1_1_exception_1_1_solution.html',1,'ZM::Exception']]],
   ['store_27',['Store',['../namespace_z_m_1_1_store.html',1,'ZM']]],
   ['strategy_28',['Strategy',['../namespace_z_m_1_1_plugin_1_1_strategy.html',1,'ZM::Plugin']]],
-  ['trait_29',['Trait',['../namespace_z_m_1_1_context_1_1_trait.html',1,'ZM::Context']]],
-  ['traits_30',['Traits',['../namespace_z_m_1_1_plugin_1_1_traits.html',1,'ZM::Plugin']]],
-  ['utils_31',['Utils',['../namespace_z_m_1_1_utils.html',1,'ZM']]],
-  ['zm_32',['ZM',['../namespace_z_m.html',1,'']]]
+  ['task_29',['Task',['../namespace_z_m_1_1_task.html',1,'ZM']]],
+  ['trait_30',['Trait',['../namespace_z_m_1_1_context_1_1_trait.html',1,'ZM::Context']]],
+  ['traits_31',['Traits',['../namespace_z_m_1_1_plugin_1_1_traits.html',1,'ZM::Plugin']]],
+  ['utils_32',['Utils',['../namespace_z_m_1_1_utils.html',1,'ZM']]],
+  ['zm_33',['ZM',['../namespace_z_m.html',1,'']]]
 ];

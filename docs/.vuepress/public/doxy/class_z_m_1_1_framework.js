@@ -10,6 +10,7 @@ var class_z_m_1_1_framework =
     [ "reload", "class_z_m_1_1_framework.html#a7b2a44f6ec87a111c1bc3cc911cd15f5", null ],
     [ "start", "class_z_m_1_1_framework.html#af8fa59992209e36dccb3eefb0f75531f", null ],
     [ "stop", "class_z_m_1_1_framework.html#afcbc7635bf33718d81e1e5bca95d85fe", null ],
+    [ "validateSwooleTaskWorkerConfig", "class_z_m_1_1_framework.html#a32d382a90f751f2eb4ce7d8967ceba54", null ],
     [ "$argv", "class_z_m_1_1_framework.html#ad9a8952bc741b5305f6af9f1881519de", null ],
     [ "$bootstrappers", "class_z_m_1_1_framework.html#a204c8c9af4afd3a0254d46aaf263e1b1", null ],
     [ "$driver", "class_z_m_1_1_framework.html#a10d73b2a53286f2c2f20d6052563ba5c", null ],

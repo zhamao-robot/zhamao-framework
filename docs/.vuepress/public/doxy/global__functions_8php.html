@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Zhamao Framework<span id="projectnumber">&#160;3.2.10</span>
+   <div id="projectname">Zhamao Framework<span id="projectnumber">&#160;3.3.0</span>
    </div>
    <div id="projectbrief">A high-performance chatbot + web framework</div>
   </td>
@@ -110,6 +110,8 @@ $(document).ready(function(){initNavTree('global__functions_8php.html',''); init
 <tr class="separator:a123ebc065b28f7c59b53a70d87b5e4ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79804576df10fd58f9d569e823e6aa9f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="global__functions_8php.html#a79804576df10fd58f9d569e823e6aa9f">zm_timer_after</a> (int $ms, callable $callback)</td></tr>
 <tr class="separator:a79804576df10fd58f9d569e823e6aa9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8540d339fe7747988c8fa22958596eec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="global__functions_8php.html#a8540d339fe7747988c8fa22958596eec">zm_task</a> (string $name, array $payload=[])</td></tr>
+<tr class="separator:a8540d339fe7747988c8fa22958596eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea4203b9b3d3a0cecaad1479e2978e16"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="global__functions_8php.html#aea4203b9b3d3a0cecaad1479e2978e16">coroutine</a> ()</td></tr>
 <tr class="separator:aea4203b9b3d3a0cecaad1479e2978e16"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab6532d66138e9cf91863546fc93556a1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="global__functions_8php.html#ab6532d66138e9cf91863546fc93556a1">zm_internal_errcode</a> (int|string $code)</td></tr>
@@ -965,6 +967,43 @@ $(document).ready(function(){initNavTree('global__functions_8php.html',''); init
 <div class="center"><iframe scrolling="no" frameborder="0" src="global__functions_8php_a4695835e940bd86423eea04865b3e28d_cgraph.svg" width="259" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
 </div>
 </div>
+
+</div>
+</div>
+<a id="a8540d339fe7747988c8fa22958596eec" name="a8540d339fe7747988c8fa22958596eec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8540d339fe7747988c8fa22958596eec">&#9670;&#160;</a></span>zm_task()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">zm_task </td>
+          <td>(</td>
+          <td class="paramtype">string&#160;</td>
+          <td class="paramname"><em>$name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">array&#160;</td>
+          <td class="paramname"><em>$payload</em> = <code>[]</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p >向 TaskWorker 投递一个异步任务。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$name</td><td>任务名称（由 #[Task(name: ...)] 注册） </td></tr>
+    <tr><td class="paramtype"></td><td class="paramname">array&lt;string,mixed&gt;</td><td>$payload 任务参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>false|int 成功返回 task_id（可能为 0），失败返回 false </dd></dl>
 
 </div>
 </div>

@@ -12,6 +12,7 @@ var annotated_dup =
           [ "Cron", "class_z_m_1_1_annotation_1_1_framework_1_1_cron.html", "class_z_m_1_1_annotation_1_1_framework_1_1_cron" ],
           [ "Init", "class_z_m_1_1_annotation_1_1_framework_1_1_init.html", "class_z_m_1_1_annotation_1_1_framework_1_1_init" ],
           [ "Setup", "class_z_m_1_1_annotation_1_1_framework_1_1_setup.html", null ],
+          [ "Task", "class_z_m_1_1_annotation_1_1_framework_1_1_task.html", "class_z_m_1_1_annotation_1_1_framework_1_1_task" ],
           [ "Tick", "class_z_m_1_1_annotation_1_1_framework_1_1_tick.html", "class_z_m_1_1_annotation_1_1_framework_1_1_tick" ]
         ] ],
         [ "Http", "namespace_z_m_1_1_annotation_1_1_http.html", [
@@ -105,6 +106,8 @@ var annotated_dup =
           [ "ManagerEventListener", "class_z_m_1_1_event_1_1_listener_1_1_manager_event_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_manager_event_listener" ],
           [ "MasterEventListener", "class_z_m_1_1_event_1_1_listener_1_1_master_event_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_master_event_listener" ],
           [ "SignalListener", "class_z_m_1_1_event_1_1_listener_1_1_signal_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_signal_listener" ],
+          [ "TaskEventListener", "class_z_m_1_1_event_1_1_listener_1_1_task_event_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_task_event_listener" ],
+          [ "TaskWorkerConfigListener", "class_z_m_1_1_event_1_1_listener_1_1_task_worker_config_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_task_worker_config_listener" ],
           [ "WorkerEventListener", "class_z_m_1_1_event_1_1_listener_1_1_worker_event_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_worker_event_listener" ],
           [ "WSEventListener", "class_z_m_1_1_event_1_1_listener_1_1_w_s_event_listener.html", "class_z_m_1_1_event_1_1_listener_1_1_w_s_event_listener" ]
         ] ],
@@ -192,6 +195,9 @@ var annotated_dup =
         [ "FileSystem", "class_z_m_1_1_store_1_1_file_system.html", null ],
         [ "MockAtomic", "class_z_m_1_1_store_1_1_mock_atomic.html", "class_z_m_1_1_store_1_1_mock_atomic" ],
         [ "PharHelper", "class_z_m_1_1_store_1_1_phar_helper.html", null ]
+      ] ],
+      [ "Task", "namespace_z_m_1_1_task.html", [
+        [ "TaskManager", "class_z_m_1_1_task_1_1_task_manager.html", null ]
       ] ],
       [ "Utils", "namespace_z_m_1_1_utils.html", [
         [ "CodeGenerator", "namespace_z_m_1_1_utils_1_1_code_generator.html", [
