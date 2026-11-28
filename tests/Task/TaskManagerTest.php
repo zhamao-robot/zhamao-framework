@@ -60,6 +60,16 @@ class TaskManagerTest extends BaseTestCase
         TaskManager::register($second);
     }
 
+    public function testNumericTaskNameIsRejected(): void
+    {
+        $task = new Task(name: '123');
+        $task->class = DemoTaskHandler::class;
+        $task->method = 'handle';
+
+        $this->expectException(InvalidArgumentException::class);
+        TaskManager::register($task);
+    }
+
     public function testHandleUnknownTask(): void
     {
         $this->expectException(InvalidArgumentException::class);
