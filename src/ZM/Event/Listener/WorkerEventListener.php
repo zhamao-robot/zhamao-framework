@@ -102,7 +102,10 @@ class WorkerEventListener
         $this->initUserPlugins();
 
         // handle @Init annotation
-        if (Adaptive::getCoroutine() instanceof CoroutineInterface) {
+        if (ProcessStateManager::isTaskWorker()) {
+            // TaskWorker 必须先完成 #[Init]（容器/连接池/服务初始化），否则任务可能在半初始化状态被消费
+            $this->dispatchInit();
+        } elseif (Adaptive::getCoroutine() instanceof CoroutineInterface) {
             Adaptive::getCoroutine()->create(function () {
                 $this->dispatchInit();
             });
