@@ -119,6 +119,32 @@ class TaskManagerTest extends BaseTestCase
         self::assertStringContainsString('boom', $result['error']);
     }
 
+    public function testTaskEventListenerIgnoresNonZmPayload(): void
+    {
+        $this->requireTaskEvents();
+        $event = new TaskEvent(3, 0, ['foo' => 'bar']);
+        (new TaskEventListener())->onTask($event);
+        self::assertFalse($event->hasResult());
+    }
+
+    public function testTaskEventListenerKeepsBusinessResult(): void
+    {
+        $this->requireTaskEvents();
+        $task = new Task(name: 'business');
+        $task->class = DemoTaskHandler::class;
+        $task->method = 'handle';
+        TaskManager::register($task);
+
+        $event = new TaskEvent(4, 0, [
+            '__zm_task' => 'business',
+            'payload' => ['value' => 1],
+        ]);
+        $event->setResult(['business' => true]);
+        (new TaskEventListener())->onTask($event);
+
+        self::assertSame(['business' => true], $event->getResult());
+    }
+
     /**
      * libonebot < 0.7 没有 TaskEvent/TaskFinishEvent，跳过依赖事件类的测试。
      */
