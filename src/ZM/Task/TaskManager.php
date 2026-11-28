@@ -41,6 +41,10 @@ class TaskManager
         }
 
         $name = $task->name !== '' ? $task->name : $class . '@' . $method;
+        // 纯数字名称会被 PHP 数组键转成 int，破坏 getHandlerNames() 的 string[] 契约
+        if (preg_match('/^\d+$/', $name) === 1) {
+            throw new InvalidArgumentException("Task 名称不能是纯数字：{$name}");
+        }
         if (isset(self::$handlers[$name])) {
             throw new InvalidArgumentException("Task 处理器名称重复：{$name}");
         }
