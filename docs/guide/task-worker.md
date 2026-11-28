@@ -13,6 +13,11 @@ $config['swoole_options']['swoole_set']['task_worker_num'] = 2;
 $config['swoole_options']['swoole_set']['task_enable_coroutine'] = true;
 
 // TaskWorker 模式下必须使用 Redis KV（LightCache 不支持多进程）
+// 同时要启用对应的 Redis 连接池，否则第一次 KV 操作会报 Pool not found
+$config['redis']['default']['enable'] = true;
+$config['redis']['default']['host'] = '127.0.0.1';
+$config['redis']['default']['port'] = 6379;
+$config['redis']['default']['auth'] = '';
 $config['kv']['use'] = \ZM\Store\KV\Redis\KVRedis::class;
 ```
 
@@ -41,9 +46,15 @@ class ReportTask
 ## 投递任务
 
 ```php
-$task_id = zm_task('report.render', ['file' => '/tmp/a.docx']);
+try {
+    $task_id = zm_task('report.render', ['file' => '/tmp/a.docx']);
+} catch (\ZM\Exception\DriverException $e) {
+    // 驱动不支持 TaskWorker
+} catch (\ZM\Exception\InvalidArgumentException $e) {
+    // 任务名称未注册
+}
 if ($task_id === false) {
-    // 投递失败（队列满、驱动不支持等）
+    // 驱动返回失败（例如队列已满）
 }
 ```
 

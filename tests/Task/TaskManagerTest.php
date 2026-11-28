@@ -60,14 +60,19 @@ class TaskManagerTest extends BaseTestCase
         TaskManager::register($second);
     }
 
-    public function testNumericTaskNameIsRejected(): void
+    public function testNumericTaskNameIsSupported(): void
     {
-        $task = new Task(name: '123');
+        $task = new Task(name: '0');
         $task->class = DemoTaskHandler::class;
         $task->method = 'handle';
-
-        $this->expectException(InvalidArgumentException::class);
         TaskManager::register($task);
+
+        self::assertSame(['0'], TaskManager::getHandlerNames());
+        $result = TaskManager::handle([
+            '__zm_task' => '0',
+            'payload' => ['value' => 9],
+        ]);
+        self::assertSame(['ok' => true, 'value' => 9], $result);
     }
 
     public function testHandleUnknownTask(): void
