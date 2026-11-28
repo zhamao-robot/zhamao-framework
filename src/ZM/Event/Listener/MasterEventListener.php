@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ZM\Event\Listener;
 
+use OneBot\Driver\Swoole\SwooleDriver;
 use OneBot\Driver\Workerman\Worker;
 use OneBot\Util\Singleton;
 use Swoole\Server;
@@ -18,9 +19,14 @@ class MasterEventListener
 
     public function onMasterStart()
     {
-        if (Framework::getInstance()->getDriver()->getName() === 'swoole') {
+        $driver = Framework::getInstance()->getDriver();
+        if ($driver->getName() === 'swoole') {
+            if ($driver instanceof SwooleDriver) {
+                // DriverInitEvent 监听器可能通过 setServerSet() 修改了 TaskWorker 配置，这里校验最终值
+                $driver->setServerSet(Framework::getInstance()->validateSwooleTaskWorkerConfig($driver->getServerSet()));
+            }
             /* @phpstan-ignore-next-line */
-            $server = Framework::getInstance()->getDriver()->getSwooleServer();
+            $server = $driver->getSwooleServer();
             $server->on('start', function (Server $server) {
                 if (!Framework::getInstance()->getArgv()['disable-safe-exit']) {
                     SignalListener::getInstance()->signalMaster();
