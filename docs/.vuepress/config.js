@@ -48,6 +48,7 @@ module.exports = {
                         'structure',
                         'get-started',
                         'debugging',
+                        'task-worker',
                     ]
                 }
             ],

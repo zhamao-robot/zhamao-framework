@@ -29,6 +29,7 @@ use ZM\Store\Database\DBQueryBuilder;
 use ZM\Store\Database\DBWrapper;
 use ZM\Store\KV\KVInterface;
 use ZM\Store\KV\Redis\RedisWrapper;
+use ZM\Task\TaskManager;
 use ZM\ZMApplication;
 
 // 防止重复引用引发报错
@@ -88,6 +89,18 @@ function zm_timer_tick(int $ms, callable $callback, int $times = 0): int
 function zm_timer_after(int $ms, callable $callback): int
 {
     return Timer::after($ms, $callback);
+}
+
+/**
+ * 向 TaskWorker 投递一个异步任务。
+ *
+ * @param  string               $name    任务名称（由 #[Task(name: ...)] 注册）
+ * @param  array<string, mixed> $payload 任务参数
+ * @return false|int            成功返回 task_id（可能为 0），失败返回 false
+ */
+function zm_task(string $name, array $payload = [])
+{
+    return TaskManager::dispatch($name, $payload);
 }
 
 /**
