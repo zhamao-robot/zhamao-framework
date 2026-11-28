@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ZM\Container;
 
 use OneBot\Driver\Event\Http\HttpRequestEvent;
+use OneBot\Driver\Event\Task\TaskEvent;
+use OneBot\Driver\Event\Task\TaskFinishEvent;
 use OneBot\Driver\Event\WebSocket\WebSocketCloseEvent;
 use OneBot\Driver\Event\WebSocket\WebSocketMessageEvent;
 use OneBot\Driver\Event\WebSocket\WebSocketOpenEvent;
@@ -17,6 +19,9 @@ class ContainerBindingListener
         WebSocketCloseEvent::class,
 
         HttpRequestEvent::class,
+
+        TaskEvent::class,
+        TaskFinishEvent::class,
     ];
 
     public static function listenForEvents(): void

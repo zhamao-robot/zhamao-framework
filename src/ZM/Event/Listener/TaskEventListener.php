@@ -21,8 +21,18 @@ class TaskEventListener
      */
     public function onTask(TaskEvent $event): void
     {
+        $data = $event->getData();
+        // TaskEvent 也可能承载业务直接通过驱动 API 投递的任务；没有 __zm_task 标记时交给业务监听器
+        if (!is_array($data) || !isset($data['__zm_task'])) {
+            return;
+        }
+        // 业务监听器可能先于本监听器执行并设置结果，不要覆盖
+        if ($event->hasResult()) {
+            return;
+        }
+
         try {
-            $event->setResult(TaskManager::handle($event->getData()));
+            $event->setResult(TaskManager::handle($data));
         } catch (\Throwable $e) {
             logger()->error('TaskWorker 任务执行失败：{message}', [
                 'message' => $e->getMessage(),
