@@ -261,8 +261,8 @@ class Framework
         ob_event_provider()->addEventListener(ManagerStopEvent::getName(), [ManagerEventListener::getInstance(), 'onManagerStop'], 999);
         // master 事件
         ob_event_provider()->addEventListener(DriverInitEvent::getName(), [MasterEventListener::getInstance(), 'onMasterStart'], 999);
-        // 最后校验 TaskWorker 配置：业务监听器可能通过 setServerSet() 修改 task_worker_num/task_enable_coroutine
-        ob_event_provider()->addEventListener(DriverInitEvent::getName(), [TaskWorkerConfigListener::getInstance(), 'onDriverInit'], PHP_INT_MAX);
+        // 最后校验 TaskWorker 配置：ZM EventProvider 按 level 降序执行，PHP_INT_MIN 保证在业务监听器之后
+        ob_event_provider()->addEventListener(DriverInitEvent::getName(), [TaskWorkerConfigListener::getInstance(), 'onDriverInit'], PHP_INT_MIN);
         // websocket 事件
         ob_event_provider()->addEventListener(WebSocketOpenEvent::getName(), [WSEventListener::getInstance(), 'onWebSocketOpen'], 999);
         ob_event_provider()->addEventListener(WebSocketCloseEvent::getName(), [WSEventListener::getInstance(), 'onWebSocketClose'], 999);
